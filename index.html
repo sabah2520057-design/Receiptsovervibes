@@ -505,6 +505,78 @@
         }
 
         /* =========================================================
+           WHO WE ARE: "BREAK THE CYCLE" VIDEO
+        ========================================================= */
+        .cycle-video {
+            position: relative;
+            margin: 34px calc(-1 * clamp(28px, 5vw, 56px)) 0;
+            aspect-ratio: 16 / 9;
+            background: #000;
+            overflow: hidden;
+        }
+        .cycle-video video {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .cycle-overlay {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            width: 100%;
+            border: 0;
+            padding: 0;
+            cursor: pointer;
+            color: var(--white);
+            font-family: inherit;
+            background:
+                linear-gradient(180deg, #191919 0%, rgba(25,25,25,0) 22%, rgba(36,22,60,0) 70%, #24163c 100%),
+                radial-gradient(ellipse at center, rgba(20,20,20,0.25) 0%, rgba(20,20,20,0.7) 100%);
+            transition: opacity 0.4s ease;
+        }
+        .cycle-play {
+            width: clamp(72px, 11vw, 112px);
+            height: clamp(72px, 11vw, 112px);
+            border-radius: 50%;
+            background: var(--fuchsia);
+            border: 4px solid var(--white);
+            box-shadow: 6px 6px 0 var(--lime);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+        }
+        .cycle-play svg {
+            width: 42%;
+            height: 42%;
+            margin-left: 8%;
+            fill: var(--white);
+        }
+        .cycle-overlay:hover .cycle-play,
+        .cycle-overlay:focus-visible .cycle-play {
+            transform: translate(-3px, -3px) scale(1.05);
+            box-shadow: 9px 9px 0 var(--lime);
+        }
+        .cycle-overlay:focus-visible { outline: 3px solid var(--lime); outline-offset: -6px; }
+        .cycle-caption {
+            font-size: clamp(1.5rem, 4.2vw, 3rem);
+            letter-spacing: 0.04em;
+            color: var(--white);
+            text-shadow: 0.07em 0.07em 0 var(--fuchsia);
+        }
+        .cycle-video.playing .cycle-overlay {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* =========================================================
            SHARE MY SCORE + FRIENDS SCOREBOARD
         ========================================================= */
         .share-bar {
@@ -1435,6 +1507,15 @@
             <p class="intro-lede" style="color: var(--muted); margin-bottom: 0;">
                 No lectures, no sides. Just one rule: a vibe is not a source. Show the receipts.
             </p>
+
+            <!-- "BREAK THE CYCLE" motion graphic -->
+            <div class="cycle-video" id="cycle-video">
+                <video id="cycle-video-el" src="assets/break-the-cycle.mp4" poster="assets/break-the-cycle-poster.jpg" preload="metadata" playsinline></video>
+                <button class="cycle-overlay" id="cycle-overlay" type="button" aria-label="Play the Break the Cycle video">
+                    <span class="cycle-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17l15-8.5z"/></svg></span>
+                    <span class="cycle-caption">BREAK THE CYCLE</span>
+                </button>
+            </div>
 
             <h2 class="gain-title">WHAT YOU GAIN BY JOINING</h2>
             <div class="gain-grid">
@@ -3270,5 +3351,23 @@
         renderVerifyKit();
         checkChallengeLink();
     </script>
+<script>
+(function () {
+    var wrap = document.getElementById('cycle-video');
+    var vid = document.getElementById('cycle-video-el');
+    var btn = document.getElementById('cycle-overlay');
+    if (!wrap || !vid || !btn) return;
+    btn.addEventListener('click', function () {
+        wrap.classList.add('playing');
+        vid.controls = true;
+        vid.play();
+    });
+    vid.addEventListener('ended', function () {
+        wrap.classList.remove('playing');
+        vid.controls = false;
+        vid.currentTime = 0;
+    });
+})();
+</script>
 </body>
 </html>
